@@ -1,0 +1,54 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ============================================
+    # 301 PERMANENT REDIRECTS
+    # ============================================
+
+    RewriteRule ^old-resources/?$ /resources [R=301,L]
+    RewriteRule ^about-old/?$ /about-us [R=301,L]
+    RewriteRule ^old-contact/?$ /contact [R=301,L]
+    RewriteRule ^news-archive/?$ /news [R=301,L]
+    RewriteRule ^our-team-old/?$ /our-team [R=301,L]
+
+
+    # ============================================
+    # REMOVE INDEX.PHP FROM URL
+    # ============================================
+
+    RewriteCond %{THE_REQUEST} \s/+index(?:\.php)?[\s?] [NC]
+    RewriteRule ^index(?:\.php)?$ / [R=301,L]
+
+
+    # ============================================
+    # REDIRECT .PHP URLS TO CLEAN URLS
+    # ============================================
+
+    # Example:
+    # /about.php → /about
+
+    RewriteCond %{THE_REQUEST} \s/+(.+?)\.php(?:[\s?]) [NC]
+    RewriteRule ^(.+)\.php$ /$1 [R=301,L]
+
+
+    # ============================================
+    # INTERNALLY LOAD PHP FILES
+    # ============================================
+
+    # Example:
+    # /about → about.php
+    # /contact → contact.php
+
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+?)/?$ $1.php [L]
+
+
+    # ============================================
+    # CUSTOM 404 ERROR PAGE
+    # ============================================
+
+    ErrorDocument 404 /404.php
+
+</IfModule>
